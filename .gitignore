@@ -51,3 +51,4 @@ temp/
 
 # Uploads locais (se tiver)
 uploads/
+/src/generated/prisma
