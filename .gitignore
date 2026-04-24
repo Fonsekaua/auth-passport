@@ -1,0 +1,53 @@
+# Dependências
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build / produção
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Arquivos de ambiente
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+
+# Cache
+.cache/
+.parcel-cache/
+.turbo/
+
+# Testes
+jest.config.js
+coverage/
+
+# Docker (opcional)
+docker-compose.override.yml
+
+# Arquivos temporários
+tmp/
+temp/
+
+# Typescript
+*.tsbuildinfo
+
+# Uploads locais (se tiver)
+uploads/
