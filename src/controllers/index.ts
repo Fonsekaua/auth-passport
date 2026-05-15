@@ -21,7 +21,7 @@ const login: RequestHandler = async (req,res) => {
     const data:Prisma.UserCreateInput = req.body ;
     try{
         const {email,password} = data;
-        const user = await model.findUserByUnique(data)
+        const user = await model.findUserByUnique(email,password)
 
         res.status(200).json({status: true, user});
 
