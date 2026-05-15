@@ -2,8 +2,6 @@ import type { RequestHandler } from "express";
 import dotend from "dotenv";
 import * as model from "../models/index.js";
 import type { Prisma } from "../generated/prisma/browser.js";
-import { createToken } from "../config/passport/index.js";
-
 dotend.config();
 
 const ping: RequestHandler = async (req,res) => {
@@ -13,7 +11,6 @@ const ping: RequestHandler = async (req,res) => {
 const findUsers: RequestHandler = async (req,res) => {
     try{
         const users = await model.findUsers();
-        console.log("USER", req.user);
         res.status(200).json({status: true, users: users.length > 0 ? users : "No users found"});
         
     }catch(err){
@@ -25,8 +22,8 @@ const login: RequestHandler = async (req,res) => {
     try{
         const {email,password} = data;
         const user = await model.findUserByUnique(data)
-        const token = createToken(data); 
-        res.status(200).json({status: true, user, token});
+
+        res.status(200).json({status: true, user});
 
     }catch(err){ 
         res.status(500).json({error: err });
