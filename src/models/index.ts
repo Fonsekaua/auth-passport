@@ -1,21 +1,18 @@
 import type { Prisma } from "../generated/prisma/browser.js";
 import { prisma } from "../libs/prisma.js"
 
-const findUserByUnique = async (data: Prisma.UserCreateInput) => {
+const findUserByUnique = async (data: {email:string,password: string}) => {
     const {email,password} = data;
     if(!email || !password) throw new Error("Email and password are required");
      const user = await prisma.user.findUnique({
         where: {
             email,
-            password
-        },
-        select: {
-            id: true,
-            name: true,
         }
     })
-
-    return user;
+    if(user && password === user.password) {
+        return user;
+    }
+    return null;
 
 }
 const createUser = async (data: Prisma.UserCreateInput) => {

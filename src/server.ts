@@ -1,4 +1,4 @@
-import express from "express";
+import express, { type ErrorRequestHandler, type RequestHandler } from "express";
 import app from "./routes/index.js";
 import dotenv from "dotenv";
 import passport from "passport";
@@ -11,7 +11,10 @@ server.use(express.urlencoded({ extended: true })); // sempre colocar antes das 
 server.use(passport.initialize()); // sempre colocar antes das rotas para garantir que o Passport seja inicializado corretamente
 server.use(app); 
 
- 
+server.use((req,res) => {
+    res.status(404).json({status: false, message: "Not Found"});
+})
+
 
 server.listen(PORT,() => {
     console.log(`Server is running on http://localhost:${PORT}`);
